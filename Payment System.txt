@@ -1,0 +1,55 @@
+from abc import ABC, abstractmethod
+
+
+class Payment(ABC):
+
+    @abstractmethod
+    def pay(self, amount):
+        pass
+
+
+class CreditCard(Payment):
+
+    def pay(self, amount):
+        print("Paid using Credit Card:", amount)
+
+
+class UPI(Payment):
+
+    def pay(self, amount):
+        print("Paid using UPI:", amount)
+
+
+class Cash(Payment):
+
+    def pay(self, amount):
+        print("Paid using Cash:", amount)
+
+
+# User input
+
+amount = float(input("Enter amount: "))
+
+print("1. Credit Card")
+print("2. UPI")
+print("3. Cash")
+
+choice = int(input("Enter choice: "))
+
+
+if choice == 1:
+    payment = CreditCard()
+
+elif choice == 2:
+    payment = UPI()
+
+elif choice == 3:
+    payment = Cash()
+
+else:
+    print("Invalid choice")
+    payment = None
+
+
+if payment:
+    payment.pay(amount)

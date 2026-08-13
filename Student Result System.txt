@@ -1,0 +1,52 @@
+class Student:
+
+    def __init__(self, name, roll):
+        self.name = name
+        self.roll = roll
+        self.__marks = []
+
+    def addMarks(self, mark):
+        if 0 <= mark <= 100:
+            self.__marks.append(mark)
+        else:
+            print("Invalid mark")
+
+    def total(self):
+        return sum(self.__marks)
+
+    def average(self):
+        return self.total() / 5
+
+    def grade(self):
+        avg = self.average()
+
+        if avg >= 90:
+            return "A"
+        elif avg >= 80:
+            return "B"
+        elif avg >= 70:
+            return "C"
+        elif avg >= 60:
+            return "D"
+        else:
+            return "F"
+
+    def display(self):
+        print("\nName:", self.name)
+        print("Roll Number:", self.roll)
+        print("Marks:", self.__marks)
+        print("Total:", self.total())
+        print("Average:", self.average())
+        print("Grade:", self.grade())
+
+
+name = input("Enter student name: ")
+roll = int(input("Enter roll number: "))
+
+student = Student(name, roll)
+
+for i in range(5):
+    mark = float(input("Enter mark: "))
+    student.addMarks(mark)
+
+student.display()

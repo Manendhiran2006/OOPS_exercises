@@ -1,0 +1,130 @@
+from abc import ABC, abstractmethod
+
+
+# Parent class
+class User:
+
+    def __init__(self, name):
+        self.__name = name
+
+    def getName(self):
+        return self.__name
+
+
+# Child class
+class Customer(User):
+    pass
+
+
+# Food class
+class Food:
+
+    def __init__(self, name, price):
+        self.name = name
+        self.price = price
+
+
+# Order class
+class Order:
+
+    def __init__(self, customer):
+        self.customer = customer
+        self.foods = []
+
+    def addFood(self, food):
+        self.foods.append(food)
+
+    def total(self):
+        total = 0
+
+        for food in self.foods:
+            total += food.price
+
+        return total
+
+    def display(self):
+        print("\nCustomer:", self.customer.getName())
+
+        print("Food items:")
+
+        for food in self.foods:
+            print(food.name, "-", food.price)
+
+        print("Total:", self.total())
+
+
+# Abstract Payment class
+class Payment(ABC):
+
+    @abstractmethod
+    def pay(self, amount):
+        pass
+
+
+# Payment types
+class UPI(Payment):
+
+    def pay(self, amount):
+        print("Paid using UPI:", amount)
+
+
+class Cash(Payment):
+
+    def pay(self, amount):
+        print("Cash on Delivery:", amount)
+
+
+# User input
+
+name = input("Enter customer name: ")
+
+customer = Customer(name)
+
+food1 = Food("Pizza", 250)
+food2 = Food("Burger", 150)
+food3 = Food("Biryani", 200)
+
+print("\n1. Pizza - 250")
+print("2. Burger - 150")
+print("3. Biryani - 200")
+
+choice = int(input("Choose food: "))
+
+order = Order(customer)
+
+if choice == 1:
+    order.addFood(food1)
+
+elif choice == 2:
+    order.addFood(food2)
+
+elif choice == 3:
+    order.addFood(food3)
+
+else:
+    print("Invalid food choice")
+
+
+# Display order
+order.display()
+
+
+# Payment
+print("\n1. UPI")
+print("2. Cash")
+
+paymentChoice = int(input("Choose payment: "))
+
+if paymentChoice == 1:
+    payment = UPI()
+
+elif paymentChoice == 2:
+    payment = Cash()
+
+else:
+    print("Invalid payment")
+    payment = None
+
+
+if payment:
+    payment.pay(order.total())

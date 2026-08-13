@@ -1,0 +1,55 @@
+from abc import ABC, abstractmethod
+
+
+class Notification(ABC):
+
+    @abstractmethod
+    def send(self, message):
+        pass
+
+
+class Email(Notification):
+
+    def send(self, message):
+        print("Email:", message)
+
+
+class SMS(Notification):
+
+    def send(self, message):
+        print("SMS:", message)
+
+
+class WhatsApp(Notification):
+
+    def send(self, message):
+        print("WhatsApp:", message)
+
+
+# User input
+
+message = input("Enter message: ")
+
+print("\n1. Email")
+print("2. SMS")
+print("3. WhatsApp")
+
+choice = int(input("Enter choice: "))
+
+
+if choice == 1:
+    notification = Email()
+
+elif choice == 2:
+    notification = SMS()
+
+elif choice == 3:
+    notification = WhatsApp()
+
+else:
+    print("Invalid choice")
+    notification = None
+
+
+if notification:
+    notification.send(message)

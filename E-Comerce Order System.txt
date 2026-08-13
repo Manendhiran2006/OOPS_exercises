@@ -1,0 +1,150 @@
+from abc import ABC, abstractmethod
+
+
+# Parent class
+class User:
+
+    def __init__(self, name):
+        self.__name = name
+
+    def getName(self):
+        return self.__name
+
+
+# Child class
+class Customer(User):
+    pass
+
+
+# Child class
+class Admin(User):
+
+    def changePrice(self, product, price):
+        product.setPrice(price)
+
+
+# Product class
+class Product:
+
+    def __init__(self, name, price):
+        self.name = name
+        self.__price = price
+
+    def getPrice(self):
+        return self.__price
+
+    def setPrice(self, price):
+        if price > 0:
+            self.__price = price
+
+
+# Order class
+class Order:
+
+    def __init__(self, customer):
+        self.customer = customer
+        self.products = []
+
+    def addProduct(self, product):
+        self.products.append(product)
+
+    def total(self):
+        total = 0
+
+        for product in self.products:
+            total += product.getPrice()
+
+        return total
+
+
+# Abstract Payment class
+class Payment(ABC):
+
+    @abstractmethod
+    def pay(self, amount):
+        pass
+
+
+# Payment types
+class UPI(Payment):
+
+    def pay(self, amount):
+        print("Paid using UPI:", amount)
+
+
+class Card(Payment):
+
+    def pay(self, amount):
+        print("Paid using Card:", amount)
+
+
+class Wallet(Payment):
+
+    def pay(self, amount):
+        print("Paid using Wallet:", amount)
+
+
+# User input
+
+name = input("Enter customer name: ")
+
+customer = Customer(name)
+
+# Products
+
+product1 = Product("Laptop", 50000)
+product2 = Product("Mouse", 1000)
+product3 = Product("Keyboard", 2000)
+
+print("\nProducts")
+print("1. Laptop - 50000")
+print("2. Mouse - 1000")
+print("3. Keyboard - 2000")
+
+choice = int(input("Choose product: "))
+
+order = Order(customer)
+
+if choice == 1:
+    order.addProduct(product1)
+
+elif choice == 2:
+    order.addProduct(product2)
+
+elif choice == 3:
+    order.addProduct(product3)
+
+else:
+    print("Invalid product")
+
+
+# Display order
+
+print("\nCustomer:", customer.getName())
+print("Total:", order.total())
+
+
+# Payment
+
+print("\n1. UPI")
+print("2. Card")
+print("3. Wallet")
+
+paymentChoice = int(input("Choose payment: "))
+
+if paymentChoice == 1:
+    payment = UPI()
+
+elif paymentChoice == 2:
+    payment = Card()
+
+elif paymentChoice == 3:
+    payment = Wallet()
+
+else:
+    print("Invalid payment")
+    payment = None
+
+
+if payment:
+    payment.pay(order.total())

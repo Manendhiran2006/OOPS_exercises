@@ -1,0 +1,71 @@
+class Vehicle:
+
+    def __init__(self, brand, speed):
+        self.brand = brand
+        self.speed = speed
+
+    def display(self):
+        print("Brand:", self.brand)
+        print("Speed:", self.speed)
+
+
+class Car(Vehicle):
+
+    def __init__(self, brand, speed, doors):
+        super().__init__(brand, speed)
+        self.doors = doors
+
+
+class Bike(Vehicle):
+
+    def __init__(self, brand, speed, gear):
+        super().__init__(brand, speed)
+        self.gear = gear
+
+
+class Truck(Vehicle):
+
+    def __init__(self, brand, speed, load):
+        super().__init__(brand, speed)
+        self.load = load
+
+
+# User input
+
+print("Car")
+brand = input("Enter brand: ")
+speed = int(input("Enter speed: "))
+doors = int(input("Enter number of doors: "))
+
+car = Car(brand, speed, doors)
+
+
+print("\nBike")
+brand = input("Enter brand: ")
+speed = int(input("Enter speed: "))
+gear = input("Has gear? ")
+
+bike = Bike(brand, speed, gear)
+
+
+print("\nTruck")
+brand = input("Enter brand: ")
+speed = int(input("Enter speed: "))
+load = float(input("Enter load capacity: "))
+
+truck = Truck(brand, speed, load)
+
+
+# Display
+
+print("\n--- Car ---")
+car.display()
+print("Doors:", car.doors)
+
+print("\n--- Bike ---")
+bike.display()
+print("Has Gear:", bike.gear)
+
+print("\n--- Truck ---")
+truck.display()
+print("Load Capacity:", truck.load)

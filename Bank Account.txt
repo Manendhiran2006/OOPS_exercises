@@ -1,0 +1,33 @@
+class BankAccount:
+
+    def __init__(self, name, balance):
+        self.name = name
+        self.__balance = balance
+
+    def deposit(self, amount):
+        if amount > 0:
+            self.__balance += amount
+
+    def withdraw(self, amount):
+        if amount > 0 and amount <= self.__balance:
+            self.__balance -= amount
+        else:
+            print("Invalid withdrawal")
+
+    def getBalance(self):
+        return self.__balance
+
+
+name = input("Enter name: ")
+balance = float(input("Enter balance: "))
+
+account = BankAccount(name, balance)
+
+amount = float(input("Enter deposit: "))
+account.deposit(amount)
+
+amount = float(input("Enter withdrawal: "))
+account.withdraw(amount)
+
+print("Name:", account.name)
+print("Balance:", account.getBalance())

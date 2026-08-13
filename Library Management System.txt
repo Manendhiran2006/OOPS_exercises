@@ -1,0 +1,93 @@
+from abc import ABC, abstractmethod
+
+
+# Parent class
+class User(ABC):
+
+    def __init__(self, name):
+        self.__name = name
+        self.books = []
+
+    def getName(self):
+        return self.__name
+
+    @abstractmethod
+    def borrowingLimit(self):
+        pass
+
+
+# Child class
+class Student(User):
+
+    def borrowingLimit(self):
+        return 2
+
+
+# Child class
+class Teacher(User):
+
+    def borrowingLimit(self):
+        return 5
+
+
+# Book class
+class Book:
+
+    def __init__(self, title):
+        self.__title = title
+        self.__borrowed = False
+
+    def getTitle(self):
+        return self.__title
+
+    def borrow(self):
+        if self.__borrowed:
+            print("Book is already borrowed")
+            return False
+
+        self.__borrowed = True
+        return True
+
+    def returnBook(self):
+        self.__borrowed = False
+
+
+# User input
+
+name = input("Enter user name: ")
+
+print("\n1. Student")
+print("2. Teacher")
+
+choice = int(input("Enter user type: "))
+
+if choice == 1:
+    user = Student(name)
+
+elif choice == 2:
+    user = Teacher(name)
+
+else:
+    print("Invalid choice")
+    user = None
+
+
+if user:
+
+    book = Book(input("Enter book name: "))
+
+    print("\nBorrowing limit:", user.borrowingLimit())
+
+    if len(user.books) < user.borrowingLimit():
+
+        if book.borrow():
+            user.books.append(book)
+            print("Book borrowed successfully")
+
+    print("User:", user.getName())
+    print("Book:", book.getTitle())
+
+    book.returnBook()
+    user.books.remove(book)
+
+    print("Book returned successfully")
